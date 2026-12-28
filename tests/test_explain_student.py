@@ -16,7 +16,7 @@ def test_agrees_with_logreg_predict(run, tmp_path, weights):
     with open(tmp_path / "houses.csv", newline="") as f:
         predicted = dict(list(csv.reader(f))[1:])
     for index in ("0", "1", "399"):
-        r = run("scripts/explain_student.py", TEST, weights, index, "out.png", "--ja")
+        r = run("scripts/explain_student.py", TEST, weights, index, "out.png")
         assert r.returncode == 0 and f"Student {index}: {predicted[index]} (" in r.stdout, r.stderr
         assert (tmp_path / "out.png").exists()
 

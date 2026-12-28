@@ -5,7 +5,6 @@ import pytest
 
 from conftest import TEST, TRAIN
 from dslr.io import load_csv, numeric_columns
-from dslr.ja import width
 from dslr.stats import STATS, describe
 
 
@@ -49,22 +48,6 @@ def test_cli_output_layout(run):
     assert lines[0].split()[:2] == ["Index", "Arithmancy"] and lines[0].endswith("Flying")
     assert [l.split()[0] for l in lines[1:]] == [s for s, _ in STATS] + ["Missing"]
     assert lines[1].split()[1:3] == ["1600.000000", "1566.000000"]
-
-
-@pytest.mark.parametrize("args", [(TRAIN, "--ja"), ("--ja", TRAIN)])
-def test_cli_ja_adds_aligned_japanese(run, args):
-    lines = run("scripts/describe.py", *args).stdout.splitlines()
-    assert lines[1].split()[:2] == ["通し番号", "数占い"] and lines[1].endswith("飛行術")
-    assert len({width(l) for l in lines}) == 1  # 全角文字があっても列がそろう
-    assert lines[2].split()[1:4] == ["件数", "1600.000000", "1566.000000"]
-
-
-@pytest.mark.parametrize("script, args", [
-    ("describe", ()), ("histogram", ("o.png",)), ("scatter_plot", ("o.png",)), ("logreg_train", ()),
-])
-def test_cli_is_ascii_without_ja(run, script, args):
-    r = run(f"scripts/{script}.py", TRAIN, *args)
-    assert r.returncode == 0 and r.stdout.isascii(), r.stderr
 
 
 def test_cli_columns_never_run_together(run):

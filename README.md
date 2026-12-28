@@ -5,15 +5,12 @@ Harry Potter and the Data Scientist（42 dslr）。Python + uv。
 ```sh
 make                         # コマンドの一覧
 make all                     # describe から predict まで評価の順に実行
-make describe JA=1           # 日本語も表示
 make train ALGO=sgd          # 学習方式を選ぶ
 make explain I=184 DATA=train  # 生徒1人の判定過程を図にする
 make test                    # テスト
 ```
 
 make を使わない場合は `uv run python scripts/describe.py datasets/dataset_train.csv` のように実行する。
-
-どのスクリプトも、`--ja` を付けると出力に日本語を併記する（位置は自由。例: `uv run python scripts/describe.py datasets/dataset_train.csv --ja`）。
 
 全体の流れは [docs/algorithm.md](docs/algorithm.md) を参照。
 
@@ -31,8 +28,7 @@ datasets/        学習・テストデータ
 dslr/            共有ライブラリ（uv sync で editable install）
   io.py          CSV 読み込み・数値列抽出・寮ラベル
   stats.py       自前の統計関数と describe の表
-  plot.py        寮の色・日本語フォント・表示/保存
-  ja.py          `--ja` で併記する日本語
+  plot.py        寮の色・表示/保存
   model.py       sigmoid・勾配降下・train/predict
 scripts/         実行するスクリプト
   describe.py                                    V.1 データ分析
@@ -44,8 +40,6 @@ docs/            アルゴリズムの説明
 ```
 
 ## 可視化（第2引数に PNG パスを渡すと保存。画面がない環境では自動で保存）
-
-`--ja` を付けるとグラフにも日本語を併記する。日本語フォントがない環境では警告を出し、英語だけで描く。
 
 | スクリプト | 問い | 答え |
 |---|---|---|
