@@ -13,7 +13,7 @@ uv run pytest                # テスト
 ## 環境
 
 - Python 3.13（`.python-version`）と uv 0.13.1 を、ローカル・CI・devcontainer でそろえている
-- devcontainer: VS Code の「Reopen in Container」か `devcontainer up --workspace-folder .`。コンテナ内には画面がないので、可視化スクリプトには保存先の PNG パスを渡す
+- devcontainer: VS Code の「Reopen in Container」か `devcontainer up --workspace-folder .`。`.venv` とキャッシュはコンテナ内に置くので、プロジェクトのフォルダには作られない。画面がないため、可視化スクリプトはグラフを `<スクリプト名>.png` に保存する
 - CI: pytest と学習→予測の通し実行、`actions.lock` の検証。action を変えたら `gh actions-lock` で lockfile を更新する
 - Dependabot が action の更新 PR を週1で作り、同じ PR で `actions.lock` も更新する
 
@@ -34,7 +34,7 @@ tests/           pytest
 docs/            アルゴリズムの説明
 ```
 
-## 可視化（第2引数に PNG パスを渡すと保存）
+## 可視化（第2引数に PNG パスを渡すと保存。画面がない環境では自動で保存）
 
 | スクリプト | 問い | 答え |
 |---|---|---|
