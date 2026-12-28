@@ -2,8 +2,9 @@ import json
 import sys
 
 from dslr.io import HOUSES, load_houses
-from dslr.ja import ljust, take_ja_flag, tr
+from dslr.i18n import ljust, take_ja_flag, tr, width
 from dslr.model import ALGOS, predict, train
+from dslr.stats import maximum
 
 
 def main():
@@ -17,15 +18,15 @@ def main():
     cols = {f: [v[i] for i in keep] for f, v in cols.items()}
     houses = [houses[i] for i in keep]
     model = train(cols, houses, algo)
+    name_width = maximum([width(tr(h)) for h in HOUSES]) + 1
     for h, history in model["loss"].items():
         curve = " -> ".join(f"{j:.4f}" for _, j in history)
-        epochs = history[-1][0]
-        print(tr(f"{h:<11} loss {curve}  (epochs {epochs})", f"{ljust(tr(h), 17)}損失 {curve}（エポック数 {epochs}）"))
+        print(tr("train.loss",
+                 house=ljust(tr(h), name_width), curve=curve, epochs=history[-1][0]))
     with open("weights.json", "w") as f:
         json.dump(model, f, indent=2)
     acc = sum(p == h for p, h in zip(predict(model, cols), houses)) / len(houses)
-    print(tr(f"[{algo}] weights saved to weights.json (training accuracy {acc:.4f})",
-             f"[{algo}] 重みを weights.json に保存しました（学習データの正解率 {acc:.2%}）"))
+    print(tr("train.saved", algo=algo, acc=acc))
 
 
 if __name__ == "__main__":

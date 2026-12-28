@@ -1,11 +1,16 @@
+import ast
+import string
 import subprocess
 
 import pytest
 
 from conftest import ROOT, TEST, TRAIN
-from dslr.ja import JA, width
+from dslr.i18n import MESSAGES, width
 
-ENGLISH = [w for w in JA if not w.endswith("%")]
+EN, JA = MESSAGES["en"], MESSAGES["ja"]
+
+# 科目名・寮名・統計量名など、画面にそのまま出る単語
+ENGLISH = [w for w in EN if w.replace(" ", "").isalpha() and w[0].isupper()]
 
 
 def assert_japanese_only(out):
@@ -46,3 +51,24 @@ def test_errors(run):
 def test_make_ja(goals, expected):
     r = subprocess.run(["make", "-n", *goals], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0 and ("--ja" in r.stdout) == expected
+
+
+def fields(template):
+    return {name for _, name, _, _ in string.Formatter().parse(template) if name}
+
+
+def test_both_languages_have_the_same_keys_and_placeholders():
+    assert set(MESSAGES) == {"en", "ja"} and set(EN) == set(JA)
+    for key in EN:
+        assert fields(EN[key]) == fields(JA[key]), key
+
+
+def test_every_key_in_the_code_exists():
+    used = set()
+    for path in [*ROOT.glob("dslr/*.py"), *ROOT.glob("scripts/*.py")]:
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant):
+                if (getattr(node.func, "id", None) or getattr(node.func, "attr", None)) in ("tr", "text"):
+                    if isinstance(node.args[0].value, str):
+                        used.add(node.args[0].value)
+    assert len(used) > 20 and used <= set(JA), used - set(JA)

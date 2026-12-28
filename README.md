@@ -30,7 +30,8 @@ dslr/            共有ライブラリ（uv sync で editable install）
   io.py          CSV 読み込み・数値列抽出・寮ラベル
   stats.py       自前の統計関数と describe の表
   plot.py        寮の色・日本語フォント・表示/保存
-  ja.py          日本語表示への切り替えと訳語
+  i18n.py        英語と日本語の切り替え
+  locales/       画面とグラフの文章（en.json / ja.json）。文言を直すときはここだけ編集する
   model.py       sigmoid・勾配降下・train/predict
 scripts/         実行するスクリプト
   describe.py                                    V.1 データ分析

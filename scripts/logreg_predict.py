@@ -2,7 +2,7 @@ import csv
 import sys
 
 from dslr.io import load_csv, numeric_columns, require_columns
-from dslr.ja import take_ja_flag, tr
+from dslr.i18n import take_ja_flag, tr
 from dslr.model import load_model, predict
 
 
@@ -20,7 +20,7 @@ def main():
         w.writerow(["Index", "Hogwarts House"])
         for i, (row, house) in enumerate(zip(rows, predict(model, cols))):
             w.writerow([row[index] if index is not None else i, house])
-    print(tr("predictions saved to houses.csv", "予測結果を houses.csv に保存しました"))
+    print(tr("predict.saved"))
 
 
 if __name__ == "__main__":
