@@ -2,6 +2,7 @@ import json
 import sys
 
 from dslr.io import HOUSES, load_houses
+from dslr.ja import ja, ljust
 from dslr.model import ALGOS, predict, train
 
 
@@ -16,11 +17,12 @@ def main():
     houses = [houses[i] for i in keep]
     model = train(cols, houses, algo)
     for h, history in model["loss"].items():
-        print(f"{h:<11} loss " + " -> ".join(f"{j:.4f}" for _, j in history) + f"  (epochs {history[-1][0]})")
+        print(f"{h:<11}{ljust(ja(h), 17)}loss 損失 " + " -> ".join(f"{j:.4f}" for _, j in history) + f"  (epochs エポック数 {history[-1][0]})")
     with open("weights.json", "w") as f:
         json.dump(model, f, indent=2)
     acc = sum(p == h for p, h in zip(predict(model, cols), houses)) / len(houses)
     print(f"[{algo}] weights saved to weights.json (training accuracy {acc:.4f})")
+    print(f"重みを weights.json に保存しました（学習データの正解率 {acc:.2%}）")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import pytest
 
 from conftest import TEST, TRAIN
 from dslr.io import HOUSES, load_houses
+from dslr.ja import ja
 from dslr.model import (ALGOS, FEATURES, check_model, gradient_descent, log_loss, predict, sigmoid,
                         train)
 
@@ -92,7 +93,7 @@ def test_cli_train_then_predict(run, tmp_path):
 def test_cli_train_algos(run, algo):
     r = run("scripts/logreg_train.py", TRAIN, algo)
     assert r.returncode == 0 and f"[{algo}]" in r.stdout
-    assert all(f"{h:<11} loss 0.6931 -> " in r.stdout for h in HOUSES)
+    assert all(ja(h) in r.stdout for h in HOUSES) and r.stdout.count("loss 損失 0.6931 -> ") == 4
 
 
 @pytest.mark.parametrize("script, args", [
