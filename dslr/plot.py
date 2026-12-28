@@ -1,3 +1,5 @@
+from pathlib import Path
+
 COLORS = {"Gryffindor": "red", "Hufflepuff": "gold", "Ravenclaw": "blue", "Slytherin": "green"}
 
 
@@ -6,8 +8,10 @@ def by_house(values, houses, house):
 
 
 def show_or_save(plt, argv):
-    """Show the figure, or save it to argv[2] when given (useful headless)."""
-    if len(argv) > 2:
-        plt.savefig(argv[2], dpi=200)
-    else:
+    """Save to argv[2] when given, else show; without a display save <script>.png instead."""
+    if len(argv) <= 2 and plt.get_backend().lower() != "agg":
         plt.show()
+        return
+    out = argv[2] if len(argv) > 2 else Path(argv[0]).stem + ".png"
+    plt.savefig(out, dpi=200)
+    print(f"plot saved to {out}")

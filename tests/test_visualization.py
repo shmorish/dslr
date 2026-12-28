@@ -13,6 +13,12 @@ def test_saves_png(run, tmp_path, script):
     assert (tmp_path / "out.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
 
 
+def test_saves_png_by_default_without_display(run, tmp_path):
+    r = run("scripts/scatter_plot.py", TRAIN)
+    assert r.returncode == 0 and "scatter_plot.png" in r.stdout, r.stderr
+    assert (tmp_path / "scatter_plot.png").exists()
+
+
 @pytest.mark.parametrize("script", SCRIPTS)
 def test_rejects_unlabelled_dataset(run, script):
     r = run(script, TEST, "out.png")
