@@ -27,7 +27,7 @@ flowchart TD
 
 ## 1. データを知る
 
-### 数値で見る（`analysis/describe.py`）
+### 数値で見る（`scripts/describe.py`）
 
 CSV から数値の列を取り出し、欠損を除いて統計量を計算する。
 
@@ -44,7 +44,7 @@ CSV から数値の列を取り出し、欠損を除いて統計量を計算す�
 - 科目ごとに値の大きさが違う（Std は Arithmancy が約16680、Divination が約4.2）→ 標準化が必要
 - どの科目にも欠損がある → 補完が必要
 
-### 図で見る（`visualization/`）
+### 図で見る（`scripts/histogram.py` / `scatter_plot.py` / `pair_plot.py`）
 
 | 図 | 分かること | 特徴量の選択 |
 |---|---|---|
@@ -52,7 +52,7 @@ CSV から数値の列を取り出し、欠損を除いて統計量を計算す�
 | 散布図 | Astronomy と Defense Against the Dark Arts は一直線に並ぶ（相関 −1） | 同じ情報なので片方を除く |
 | pair plot | 残りの科目は、寮ごとに点のかたまりが分かれる | 残りの10科目を使う |
 
-## 2. 学習する（`logreg/logreg_train.py`）
+## 2. 学習する（`scripts/logreg_train.py`）
 
 ### 2-1. 前処理
 
@@ -121,7 +121,7 @@ flowchart LR
 
 1エポックは、学習データ全員を1周すること。見る人数が少ないほど1回の更新は粗くなるが、1周で何度も更新できるので、少ないエポック数で済む。
 
-## 3. 予測する（`logreg/logreg_predict.py`）
+## 3. 予測する（`scripts/logreg_predict.py`）
 
 1. `weights.json` を読み込む
 2. **学習時の**平均・標準偏差を使って、test データに同じ前処理をする。重みはその基準で学習したものなので、test で計算し直すと基準がずれる

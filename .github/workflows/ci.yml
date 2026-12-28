@@ -19,8 +19,8 @@ jobs:
       - run: uv run pytest -v
       - name: Train and predict end to end
         run: |
-          uv run python logreg/logreg_train.py datasets/dataset_train.csv
-          uv run python logreg/logreg_predict.py datasets/dataset_test.csv weights.json
+          uv run python scripts/logreg_train.py datasets/dataset_train.csv
+          uv run python scripts/logreg_predict.py datasets/dataset_test.csv weights.json
           head -3 houses.csv
 
   actions-lock:
