@@ -12,7 +12,7 @@ TEST = ROOT / "datasets" / "dataset_test.csv"
 
 @pytest.fixture
 def run(tmp_path):
-    """Run a project script with tmp_path as cwd; returns CompletedProcess."""
+    """tmp_path をカレントディレクトリにしてスクリプトを実行し、CompletedProcess を返す。"""
     def _run(script, *args):
         return subprocess.run(
             [sys.executable, str(ROOT / script), *map(str, args)],

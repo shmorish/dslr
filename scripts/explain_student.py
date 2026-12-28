@@ -13,7 +13,7 @@ DIVERGING = LinearSegmentedColormap.from_list("against_for", ["#c2701c", "#f0f0e
 
 
 def find_student(header, rows, index):
-    """Row number of the student whose Index is index (the row number itself without that column)."""
+    """Index 列が index の生徒の行番号を返す。Index 列がなければ行番号で探す。"""
     ids = [r[header.index("Index")] for r in rows] if "Index" in header else [str(i) for i in range(len(rows))]
     if index not in ids:
         sys.exit(f"error: no student with Index {index}")
@@ -31,7 +31,7 @@ def main():
     require_columns(cols, features, sys.argv[1])
     i = find_student(header, rows, sys.argv[3])
 
-    # the same computation as predict(), kept apart per feature
+    # predict() と同じ計算を、科目ごとの内訳が分かる形で行う
     x = prepare(cols, features, model["means"], model["stds"])[i]
     parts = np.array([x * model["thetas"][h] for h in HOUSES])
     z = parts.sum(axis=1)
@@ -47,7 +47,7 @@ def main():
         title += f", actual: {actual}"
     fig.suptitle(bilingual(title, "1人の生徒の寮が決まるまで", "\n"), fontsize=15)
 
-    # 1. standardized scores, in the same columns as the heatmap below
+    # 1. 標準化した成績。下のヒートマップと科目の位置をそろえる
     ax = fig.add_subplot(grid[0, :])
     ax.bar(range(1, len(x)), x[1:], width=0.55, color="#6b7280")
     for j, v in enumerate(x[1:], 1):
@@ -62,13 +62,13 @@ def main():
     ax.set_title(bilingual("1. Score of each course, standardized: x = (score - mean) / std",
                            "成績を標準化（0 が平均、欠損は平均で補完）", "   "), loc="left", fontsize=11)
 
-    # 2. contribution of each course to each house
+    # 2. 各科目が各寮の判定に与えた影響
     ax = fig.add_subplot(grid[1, :])
     limit = np.abs(parts).max()
     ax.imshow(parts, cmap=DIVERGING, vmin=-limit, vmax=limit, aspect="auto")
     for r in range(len(HOUSES)):
         for c in range(len(x)):
-            v = round(parts[r, c], 2) + 0.0  # + 0.0 turns -0.0 into 0.0
+            v = round(parts[r, c], 2) + 0.0  # + 0.0 で -0.0 を 0.0 に直す
             ax.text(c, r, f"{v:+.2f}", ha="center", va="center", fontsize=9,
                     color="white" if abs(v) > 0.8 * limit else "black")
         ax.text(len(x), r, f"{z[r]:+.2f}", ha="center", va="center", fontsize=12,
@@ -80,7 +80,7 @@ def main():
     ax.set_title(bilingual("2. Weight × x: purple pushes towards the house, orange away from it",
                            "重み × x（紫はその寮らしい、橙はその寮らしくない）", "   "), loc="left", fontsize=11)
 
-    # 3. from z to a probability
+    # 3. z を確率に変換
     ax = fig.add_subplot(grid[2, 0])
     edge = max(6, np.abs(z).max() + 1)
     curve = np.linspace(-edge, edge, 300)
@@ -92,6 +92,7 @@ def main():
     ax.set_ylabel("h = 1 / (1 + e^(-z))")
     ax.set_title(bilingual("3. Sigmoid turns z into a probability", "z を確率に変換", "   "), loc="left", fontsize=11)
 
+    # 4. 確率が最大の寮を選ぶ
     ax = fig.add_subplot(grid[2, 1])
     ax.barh(range(len(HOUSES)), p, height=0.5, color=[COLORS[h] for h in HOUSES], edgecolor="black", lw=0.5)
     for r, pi in enumerate(p):

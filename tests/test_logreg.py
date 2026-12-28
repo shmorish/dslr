@@ -59,7 +59,7 @@ def test_model_contents(data):
     assert model["features"] == FEATURES
     assert set(model["thetas"]) == set(HOUSES)
     assert all(len(t) == len(FEATURES) + 1 for t in model["thetas"].values())
-    json.dumps(model)  # must be serialisable
+    json.dumps(model)  # JSON に保存できること
 
 
 def test_predict_fills_missing_values(data):

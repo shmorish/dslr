@@ -6,8 +6,8 @@ import numpy as np
 from dslr.io import HOUSES
 from dslr.stats import mean, std
 
-# Chosen from pair_plot: drop Arithmancy / Care of Magical Creatures (no house signal)
-# and Defense Against the Dark Arts (exact duplicate of Astronomy).
+# pair_plot から選んだ特徴量。寮による差がない Arithmancy / Care of Magical Creatures と、
+# Astronomy と同じ情報を持つ Defense Against the Dark Arts を除いている。
 FEATURES = [
     "Astronomy", "Herbology", "Divination", "Muggle Studies", "Ancient Runes",
     "History of Magic", "Transfiguration", "Potions", "Charms", "Flying",
@@ -19,26 +19,26 @@ def sigmoid(z):
 
 
 def prepare(cols, features, means, stds):
-    """Matrix with a bias column; missing values filled with the training mean, then standardized."""
+    """欠損を学習データの平均で埋めて標準化し、先頭にバイアス列を付けた行列を返す。"""
     X = np.array([[means[f] if v is None else v for v in cols[f]] for f in features]).T
     X = (X - [means[f] for f in features]) / [stds[f] for f in features]
     return np.hstack([np.ones((len(X), 1)), X])
 
 
-# name: (learning rate, epochs, batch size; None = whole dataset)
+# 名前: (学習率, エポック数, バッチサイズ。None は全データ)
 ALGOS = {"batch": (0.5, 1000, None), "minibatch": (0.1, 100, 32), "sgd": (0.01, 20, 1)}
 
 
 def log_loss(X, y, theta):
-    """J(θ) = −(1/m) Σ [y log h + (1−y) log(1−h)], clipped so log never sees 0."""
+    """J(θ) = −(1/m) Σ [y log h + (1−y) log(1−h)], log(0) にならないよう h の範囲を制限する。"""
     h = np.clip(sigmoid(X @ theta), 1e-15, 1 - 1e-15)
     return float(-(y * np.log(h) + (1 - y) * np.log(1 - h)).sum() / len(y))
 
 
 def gradient_descent(X, y, algo="batch"):
-    """Minimize J(θ) with dJ/dθ = Xᵀ(g(Xθ) − y) / m, over all rows or shuffled batches.
+    """勾配 dJ/dθ = Xᵀ(g(Xθ) − y) / m を使い、全データまたはシャッフルしたバッチごとに J(θ) を小さくする。
 
-    Returns (θ, [(epoch, J)]) with J recorded at the start, every 1/5 of training and the end.
+    (θ, [(エポック, J)]) を返す。J は開始時と、学習の 1/5 が進むごとに記録する。
     """
     lr, epochs, size = ALGOS[algo]
     rng = np.random.default_rng(0)
@@ -59,7 +59,7 @@ def train(cols, houses, algo="batch"):
         if f not in cols:
             sys.exit(f"error: missing feature column '{f}'")
     means = {f: mean([v for v in cols[f] if v is not None]) for f in FEATURES}
-    # a constant column would divide by zero; leaving it unscaled makes it a harmless constant
+    # 全員同じ値の列は標準偏差が 0 になる。1 で割ることにして 0 除算を避ける
     stds = {f: std([v for v in cols[f] if v is not None]) or 1.0 for f in FEATURES}
     X = prepare(cols, FEATURES, means, stds)
     labels = np.array(houses)
@@ -71,7 +71,7 @@ def train(cols, houses, algo="batch"):
 
 
 def check_model(model):
-    """Error message if model is not what train() produces, else None."""
+    """train() が作る形式でなければエラーメッセージ、正しければ None を返す。"""
     try:
         features = model["features"]
         ok = (all(isinstance(model[k][f], (int, float)) for k in ("means", "stds") for f in features)
@@ -82,7 +82,7 @@ def check_model(model):
 
 
 def load_model(path):
-    """Model saved by logreg_train.py, or exit with a readable error."""
+    """logreg_train.py が保存したモデルを読み込む。読めなければ理由を表示して終了する。"""
     try:
         with open(path) as f:
             model = json.load(f)

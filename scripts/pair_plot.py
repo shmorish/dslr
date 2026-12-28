@@ -7,9 +7,9 @@ from dslr.ja import ja, take_ja_flag
 from dslr.model import FEATURES
 from dslr.plot import COLORS, bilingual, by_house, label, show_or_save
 
-# Features kept for logistic regression (dslr.model.FEATURES): drop Arithmancy and Care of Magical
-# Creatures (houses indistinguishable) and Defense Against the Dark Arts (duplicate of Astronomy).
-# Kept features get black axis labels, dropped ones gray.
+# ロジスティック回帰に使う特徴量は dslr.model.FEATURES。寮を見分けられない Arithmancy と
+# Care of Magical Creatures、Astronomy と重複する Defense Against the Dark Arts を除いている。
+# 使う特徴量は黒、除いた特徴量はグレーの軸ラベルで示す。
 
 
 def main():

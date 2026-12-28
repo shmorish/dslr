@@ -41,7 +41,7 @@ def maximum(xs):
 
 
 def sort(xs):
-    """Merge sort returning a new list."""
+    """マージソート。元のリストは変えず、新しいリストを返す。"""
     n = count(xs)
     if n <= 1:
         return list(xs)
@@ -59,7 +59,7 @@ def sort(xs):
 
 
 def percentile(xs, p):
-    """Linear interpolation between closest ranks (same as numpy/pandas default)."""
+    """p パーセンタイル。位置が2つの値の間なら線形補間する（numpy / pandas の既定と同じ）。"""
     s = sort(xs)
     n = count(s)
     k = (n - 1) * p / 100
@@ -82,7 +82,7 @@ STATS = [
     ("50%", lambda xs: percentile(xs, 50)),
     ("75%", lambda xs: percentile(xs, 75)),
     ("Max", maximum),
-    # bonus fields
+    # ボーナスの項目
     ("Var", var),
     ("Range", lambda xs: maximum(xs) - minimum(xs)),
     ("IQR", lambda xs: percentile(xs, 75) - percentile(xs, 25)),
@@ -91,7 +91,7 @@ STATS = [
 
 
 def describe(cols):
-    """{feature: {stat: value}}; NaN for stats undefined on too few values."""
+    """{特徴量: {統計量: 値}} を返す。値が少なすぎて計算できない統計量は NaN にする。"""
     table = {}
     for name, values in cols.items():
         xs = [v for v in values if v is not None]
