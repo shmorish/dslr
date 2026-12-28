@@ -8,6 +8,8 @@ uv run python analysis/describe.py datasets/dataset_train.csv
 uv run pytest                # テスト
 ```
 
+全体の流れは [docs/algorithm.md](docs/algorithm.md) を参照。
+
 ## 環境
 
 - Python 3.13（`.python-version`）と uv 0.13.1 を、ローカル・CI・devcontainer でそろえている
@@ -28,6 +30,7 @@ analysis/        V.1 describe.py
 visualization/   V.2 histogram.py / scatter_plot.py / pair_plot.py
 logreg/          V.3 logreg_train.py / logreg_predict.py
 tests/           pytest
+docs/            アルゴリズムの説明
 ```
 
 ## 可視化（第2引数に PNG パスを渡すと保存）
