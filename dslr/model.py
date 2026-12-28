@@ -4,6 +4,7 @@ import sys
 import numpy as np
 
 from dslr.io import HOUSES
+from dslr.ja import tr
 from dslr.stats import mean, std
 
 # pair_plot から選んだ特徴量。寮による差がない Arithmancy / Care of Magical Creatures と、
@@ -65,7 +66,7 @@ def gradient_descent(X, y, algo="batch"):
 def train(cols, houses, algo="batch"):
     for f in FEATURES:
         if f not in cols:
-            sys.exit(f"error: missing feature column '{f}'")
+            sys.exit(tr(f"error: missing feature column '{f}'", f"エラー: 科目の列 '{f}' がありません"))
     means = {f: mean([v for v in cols[f] if v is not None]) for f in FEATURES}
     # 全員同じ値の列は標準偏差が 0 になる。1 で割ることにして 0 除算を避ける
     stds = {f: std([v for v in cols[f] if v is not None]) or 1.0 for f in FEATURES}
@@ -86,7 +87,7 @@ def check_model(model):
               and all(len(model["thetas"][h]) == len(features) + 1 for h in HOUSES))
     except (KeyError, TypeError, IndexError):
         ok = False
-    return None if ok else "weights file does not contain a trained model"
+    return None if ok else tr("weights file does not contain a trained model", "重みファイルに学習済みのモデルが入っていません")
 
 
 def load_model(path):
@@ -95,9 +96,9 @@ def load_model(path):
         with open(path) as f:
             model = json.load(f)
     except (OSError, ValueError) as e:
-        sys.exit(f"error: cannot load weights: {e}")
+        sys.exit(tr(f"error: cannot load weights: {e}", f"エラー: 重みを読み込めません: {e}"))
     if error := check_model(model):
-        sys.exit(f"error: {error}")
+        sys.exit(tr(f"error: {error}", f"エラー: {error}"))
     return model
 
 
