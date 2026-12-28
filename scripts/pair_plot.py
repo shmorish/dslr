@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses
-from dslr.ja import JA, take_ja_flag
+from dslr.i18n import take_ja_flag
 from dslr.model import FEATURES
 from dslr.plot import COLORS, by_house, show_or_save, text
 
@@ -33,13 +33,12 @@ def main():
             ax.set_xticks([])
             ax.set_yticks([])
             if i == n - 1:
-                ax.set_xlabel(text(xname[:12], JA.get(xname)), fontsize=6, color="black" if xname in FEATURES else "gray")
+                ax.set_xlabel(text(xname)[:12], fontsize=6, color="black" if xname in FEATURES else "gray")
             if j == 0:
-                ax.set_ylabel(text(yname[:12], JA.get(yname)), fontsize=6, color="black" if yname in FEATURES else "gray")
+                ax.set_ylabel(text(yname)[:12], fontsize=6, color="black" if yname in FEATURES else "gray")
     fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=COLORS[h], label=text(h)) for h in HOUSES],
                loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.96))
-    fig.suptitle(text("Features for logistic regression: black labels (gray = dropped)",
-                      "ロジスティック回帰に使う特徴量: 黒いラベル（グレーは除外）"))
+    fig.suptitle(text("pair.title"))
     fig.tight_layout(rect=(0, 0, 1, 0.955))
     show_or_save(plt, sys.argv)
 

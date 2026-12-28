@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses
-from dslr.ja import take_ja_flag
+from dslr.i18n import take_ja_flag
 from dslr.plot import COLORS, by_house, show_or_save, text
 
 # 答え: Arithmancy と Care of Magical Creatures。4寮の分布がほぼ重なる。
@@ -24,7 +24,7 @@ def main():
         ax.axis("off")
     axes.flat[0].legend(fontsize=7)
     answer = " / ".join(text(n) for n in HOMOGENEOUS)
-    fig.suptitle(text(f"Homogeneous score distribution across houses: {answer}", f"4寮で成績分布が均質な科目: {answer}"))
+    fig.suptitle(text("histogram.title", answer=answer))
     fig.tight_layout()
     show_or_save(plt, sys.argv)
 

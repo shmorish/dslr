@@ -2,7 +2,7 @@ import csv
 import math
 import sys
 
-from dslr.ja import tr
+from dslr.i18n import tr
 
 HOUSES = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"]
 
@@ -13,9 +13,9 @@ def load_csv(path):
         with open(path, newline="") as f:
             rows = list(csv.reader(f))
     except (OSError, UnicodeDecodeError, csv.Error) as e:
-        sys.exit(tr(f"error: cannot read {path}: {e}", f"エラー: {path} を読み込めません: {e}"))
+        sys.exit(tr("error.cannot_read", path=path, e=e))
     if not rows:
-        sys.exit(tr(f"error: {path} is empty", f"エラー: {path} は空です"))
+        sys.exit(tr("error.empty_file", path=path))
     return rows[0], rows[1:]
 
 
@@ -55,15 +55,15 @@ def load_houses(path):
     """寮のラベルがあるデータから (数値の列, 各行の寮) を返す。"""
     header, rows = load_csv(path)
     if "Hogwarts House" not in header:
-        sys.exit(tr(f"error: {path} has no 'Hogwarts House' column", f"エラー: {path} に寮の列（Hogwarts House）がありません"))
+        sys.exit(tr("error.no_house_column", path=path))
     j = header.index("Hogwarts House")
     houses = [r[j] for r in rows]
     if not any(h in HOUSES for h in houses):
-        sys.exit(tr(f"error: {path} has no house labels", f"エラー: {path} に寮のラベルがありません"))
+        sys.exit(tr("error.no_house_labels", path=path))
     return numeric_columns(header, rows), houses
 
 
 def require_columns(cols, names, path):
     missing = [n for n in names if n not in cols]
     if missing:
-        sys.exit(tr(f"error: {path} is missing numeric columns {missing}", f"エラー: {path} に必要な数値の列がありません: {missing}"))
+        sys.exit(tr("error.missing_columns", path=path, missing=missing))
