@@ -3,10 +3,15 @@
 Harry Potter and the Data Scientist（42 dslr）。Python + uv。
 
 ```sh
-uv sync
-uv run python scripts/describe.py datasets/dataset_train.csv
-uv run pytest                # テスト
+make                         # コマンドの一覧
+make all                     # describe から predict まで評価の順に実行
+make describe JA=1           # 日本語も表示
+make train ALGO=sgd          # 学習方式を選ぶ
+make explain I=184 DATA=train  # 生徒1人の判定過程を図にする
+make test                    # テスト
 ```
+
+make を使わない場合は `uv run python scripts/describe.py datasets/dataset_train.csv` のように実行する。
 
 どのスクリプトも、`--ja` を付けると出力に日本語を併記する（位置は自由。例: `uv run python scripts/describe.py datasets/dataset_train.csv --ja`）。
 
