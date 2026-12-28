@@ -8,6 +8,8 @@ uv run python scripts/describe.py datasets/dataset_train.csv
 uv run pytest                # テスト
 ```
 
+どのスクリプトも、`--ja` を付けると出力に日本語を併記する（位置は自由。例: `uv run python scripts/describe.py datasets/dataset_train.csv --ja`）。
+
 全体の流れは [docs/algorithm.md](docs/algorithm.md) を参照。
 
 ## 環境
@@ -25,7 +27,7 @@ dslr/            共有ライブラリ（uv sync で editable install）
   io.py          CSV 読み込み・数値列抽出・寮ラベル
   stats.py       自前の統計関数と describe の表
   plot.py        寮の色・日本語フォント・表示/保存
-  ja.py          画面とグラフに併記する日本語名
+  ja.py          `--ja` で併記する日本語
   model.py       sigmoid・勾配降下・train/predict
 scripts/         実行するスクリプト
   describe.py                                    V.1 データ分析
@@ -37,7 +39,7 @@ docs/            アルゴリズムの説明
 
 ## 可視化（第2引数に PNG パスを渡すと保存。画面がない環境では自動で保存）
 
-グラフには日本語名を併記する。日本語フォントがない環境では英語だけになる。
+`--ja` を付けるとグラフにも日本語を併記する。日本語フォントがない環境では警告を出し、英語だけで描く。
 
 | スクリプト | 問い | 答え |
 |---|---|---|
@@ -55,7 +57,7 @@ uv run python scripts/logreg_predict.py datasets/dataset_test.csv weights.json  
 - 前処理: 欠損値は学習データの平均で補完し、標準化する（平均・標準偏差は weights.json に保存）
 - 学習: 寮ごとに sigmoid + log loss を勾配降下で最小化（lr 0.5, 1000 epoch）。損失の推移を寮ごとに表示し、weights.json の `loss` にも残す
   ```
-  Gryffindor グリフィンドール loss 損失 0.6931 -> 0.0491 -> 0.0467 -> 0.0459 -> 0.0454 -> 0.0451  (epochs エポック数 1000)
+  Gryffindor  loss 0.6931 -> 0.0491 -> 0.0467 -> 0.0459 -> 0.0454 -> 0.0451  (epochs 1000)
   ```
 - 予測: 4つのモデルのスコアが最大の寮
 - 精度: 学習データ 98.2%（残りは寮の塊から外れたラベルノイズ）、test 99.0%

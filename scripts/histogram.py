@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses
-from dslr.ja import ja
+from dslr.ja import ja, take_ja_flag
 from dslr.plot import COLORS, bilingual, by_house, label, show_or_save
 
 # Answer: Arithmancy and Care of Magical Creatures — the four houses overlap almost exactly.
@@ -11,8 +11,9 @@ HOMOGENEOUS = ["Arithmancy", "Care of Magical Creatures"]
 
 
 def main():
+    take_ja_flag(sys.argv)
     if len(sys.argv) not in (2, 3):
-        sys.exit("usage: histogram.py dataset_train.csv [out.png]")
+        sys.exit("usage: histogram.py dataset_train.csv [out.png] [--ja]")
     cols, houses = load_houses(sys.argv[1])
     fig, axes = plt.subplots(4, 4, figsize=(16, 12))
     for ax, name in zip(axes.flat, cols):

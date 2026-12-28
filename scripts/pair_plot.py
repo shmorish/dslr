@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses
-from dslr.ja import ja
+from dslr.ja import ja, take_ja_flag
 from dslr.model import FEATURES
 from dslr.plot import COLORS, bilingual, by_house, label, show_or_save
 
@@ -13,8 +13,9 @@ from dslr.plot import COLORS, bilingual, by_house, label, show_or_save
 
 
 def main():
+    take_ja_flag(sys.argv)
     if len(sys.argv) not in (2, 3):
-        sys.exit("usage: pair_plot.py dataset_train.csv [out.png]")
+        sys.exit("usage: pair_plot.py dataset_train.csv [out.png] [--ja]")
     cols, houses = load_houses(sys.argv[1])
     names = list(cols)
     n = len(names)

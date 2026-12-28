@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses, require_columns
-from dslr.ja import ja
+from dslr.ja import ja, take_ja_flag
 from dslr.plot import COLORS, bilingual, label, show_or_save
 
 # Answer: Astronomy and Defense Against the Dark Arts (correlation -1: DADA = -Astronomy / 100).
@@ -11,8 +11,9 @@ X, Y = "Astronomy", "Defense Against the Dark Arts"
 
 
 def main():
+    take_ja_flag(sys.argv)
     if len(sys.argv) not in (2, 3):
-        sys.exit("usage: scatter_plot.py dataset_train.csv [out.png]")
+        sys.exit("usage: scatter_plot.py dataset_train.csv [out.png] [--ja]")
     cols, houses = load_houses(sys.argv[1])
     require_columns(cols, [X, Y], sys.argv[1])
     for h in HOUSES:

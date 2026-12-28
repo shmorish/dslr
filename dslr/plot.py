@@ -1,9 +1,11 @@
+import sys
 from pathlib import Path
 
 import matplotlib
 from matplotlib import font_manager
 
-from dslr.ja import ja
+from dslr import ja as lang
+from dslr.ja import ja, tr
 
 COLORS = {"Gryffindor": "red", "Hufflepuff": "gold", "Ravenclaw": "blue", "Slytherin": "green"}
 
@@ -15,8 +17,8 @@ if JA_FONT:
 
 
 def bilingual(en, japanese, sep=" "):
-    """English plus Japanese, or English alone when no font can draw Japanese."""
-    return f"{en}{sep}{japanese}" if JA_FONT and japanese else en
+    """English, plus Japanese with --ja when a font can draw it."""
+    return f"{en}{sep}{japanese}" if lang.enabled and JA_FONT and japanese else en
 
 
 def label(name, sep=" "):
@@ -29,9 +31,11 @@ def by_house(values, houses, house):
 
 def show_or_save(plt, argv):
     """Save to argv[2] when given, else show; without a display save <script>.png instead."""
+    if lang.enabled and not JA_FONT:
+        print("warning: no Japanese font found, the plot stays in English", file=sys.stderr)
     if len(argv) <= 2 and plt.get_backend().lower() != "agg":
         plt.show()
         return
     out = argv[2] if len(argv) > 2 else Path(argv[0]).stem + ".png"
     plt.savefig(out, dpi=200)
-    print(f"plot saved to {out}（グラフを保存しました）")
+    print(f"plot saved to {out}" + tr("", "（グラフを保存しました）"))

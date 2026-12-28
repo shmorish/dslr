@@ -47,25 +47,39 @@ def test_cli_output_layout(run):
     lines = r.stdout.splitlines()
     # same columns as pandas.read_csv(TRAIN).describe(): Index plus the 13 courses
     assert lines[0].split()[:2] == ["Index", "Arithmancy"] and lines[0].endswith("Flying")
-    assert [l.split()[0] for l in lines[2:]] == [s for s, _ in STATS] + ["Missing"]
+    assert [l.split()[0] for l in lines[1:]] == [s for s, _ in STATS] + ["Missing"]
+    assert lines[1].split()[1:3] == ["1600.000000", "1566.000000"]
+
+
+@pytest.mark.parametrize("args", [(TRAIN, "--ja"), ("--ja", TRAIN)])
+def test_cli_ja_adds_aligned_japanese(run, args):
+    lines = run("scripts/describe.py", *args).stdout.splitlines()
     assert lines[1].split()[:2] == ["通し番号", "数占い"] and lines[1].endswith("飛行術")
     assert len({width(l) for l in lines}) == 1  # aligned despite full-width characters
     assert lines[2].split()[1:4] == ["件数", "1600.000000", "1566.000000"]
 
 
+@pytest.mark.parametrize("script, args", [
+    ("describe", ()), ("histogram", ("o.png",)), ("scatter_plot", ("o.png",)), ("logreg_train", ()),
+])
+def test_cli_is_ascii_without_ja(run, script, args):
+    r = run(f"scripts/{script}.py", TRAIN, *args)
+    assert r.returncode == 0 and r.stdout.isascii(), r.stderr
+
+
 def test_cli_columns_never_run_together(run):
     lines = run("scripts/describe.py", TRAIN).stdout.splitlines()
     var = next(l for l in lines if l.startswith("Var"))
-    assert len(var.split()) == 2 + 14  # Arithmancy's 9-digit variance stays separated
+    assert len(var.split()) == 1 + 14  # Arithmancy's 9-digit variance stays separated
 
 
 def test_cli_unlabelled_test_set_reports_empty_house_column_like_pandas(run):
     r = run("scripts/describe.py", TEST)
     assert r.returncode == 0
-    header, _, count = r.stdout.splitlines()[:3]
+    header, count = r.stdout.splitlines()[:2]
     names = header.replace("Hogwarts House", "Hogwarts_House").split()
     assert names[:2] == ["Index", "Hogwarts_House"]
-    assert count.split()[2:4] == ["400.000000", "0.000000"]
+    assert count.split()[1:3] == ["400.000000", "0.000000"]
 
 
 @pytest.mark.parametrize("args, msg", [
