@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses
-from dslr.i18n import take_ja_flag
+from dslr.i18n import take_ja_flag, tr
 from dslr.plot import COLORS, by_house, show_or_save, text
 
 # 答え: Arithmancy と Care of Magical Creatures。4寮の分布がほぼ重なる。
@@ -13,7 +13,7 @@ HOMOGENEOUS = ["Arithmancy", "Care of Magical Creatures"]
 def main():
     take_ja_flag(sys.argv)
     if len(sys.argv) not in (2, 3):
-        sys.exit("usage: histogram.py dataset_train.csv [out.png] [--ja]")
+        sys.exit(tr("usage.histogram"))
     cols, houses = load_houses(sys.argv[1])
     fig, axes = plt.subplots(4, 4, figsize=(16, 12))
     for ax, name in zip(axes.flat, cols):

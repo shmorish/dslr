@@ -9,7 +9,7 @@ from dslr.model import load_model, predict
 def main():
     take_ja_flag(sys.argv)
     if len(sys.argv) != 3:
-        sys.exit("usage: logreg_predict.py dataset_test.csv weights.json [--ja]")
+        sys.exit(tr("usage.logreg_predict"))
     header, rows = load_csv(sys.argv[1])
     model = load_model(sys.argv[2])
     cols = numeric_columns(header, rows)

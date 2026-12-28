@@ -58,5 +58,12 @@
   "explain.sum": "z = sum",
   "explain.weights": "2. Weight × x: purple pushes towards the house, orange away from it",
   "explain.sigmoid": "3. Sigmoid turns z into a probability",
-  "explain.winner": "4. The highest one wins"
+  "explain.winner": "4. The highest one wins",
+  "usage.describe": "usage: describe.py dataset.csv [--ja]",
+  "usage.histogram": "usage: histogram.py dataset_train.csv [out.png] [--ja]",
+  "usage.scatter_plot": "usage: scatter_plot.py dataset_train.csv [out.png] [--ja]",
+  "usage.pair_plot": "usage: pair_plot.py dataset_train.csv [out.png] [--ja]",
+  "usage.logreg_train": "usage: logreg_train.py dataset_train.csv [{algos}] [--ja]",
+  "usage.logreg_predict": "usage: logreg_predict.py dataset_test.csv weights.json [--ja]",
+  "usage.explain_student": "usage: explain_student.py dataset.csv weights.json index [out.png] [--ja]"
 }

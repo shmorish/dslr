@@ -3,7 +3,7 @@ import sys
 import matplotlib.pyplot as plt
 
 from dslr.io import HOUSES, load_houses, require_columns
-from dslr.i18n import take_ja_flag
+from dslr.i18n import take_ja_flag, tr
 from dslr.plot import COLORS, show_or_save, text
 
 # 答え: Astronomy と Defense Against the Dark Arts。相関は -1 で、後者 = -Astronomy / 100 の関係。
@@ -13,7 +13,7 @@ X, Y = "Astronomy", "Defense Against the Dark Arts"
 def main():
     take_ja_flag(sys.argv)
     if len(sys.argv) not in (2, 3):
-        sys.exit("usage: scatter_plot.py dataset_train.csv [out.png] [--ja]")
+        sys.exit(tr("usage.scatter_plot"))
     cols, houses = load_houses(sys.argv[1])
     require_columns(cols, [X, Y], sys.argv[1])
     for h in HOUSES:
