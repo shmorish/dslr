@@ -25,7 +25,7 @@ def main():
         w.writerow(["Index", "Hogwarts House"])
         for i, (row, house) in enumerate(zip(rows, predict(model, cols))):
             w.writerow([row[index] if index is not None else i, house])
-    print("predictions saved to houses.csv")
+    print("predictions saved to houses.csv（予測結果を保存しました）")
 
 
 if __name__ == "__main__":
