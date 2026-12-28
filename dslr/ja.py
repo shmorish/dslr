@@ -1,4 +1,4 @@
-"""Japanese names shown next to the English ones in script output."""
+"""Japanese shown next to the English in script output when --ja is given."""
 from unicodedata import east_asian_width
 
 JA = {
@@ -18,8 +18,23 @@ JA = {
 }
 
 
+enabled = False
+
+
+def take_ja_flag(argv):
+    """Remove --ja from argv, wherever it is, and turn Japanese on if it was there."""
+    global enabled
+    enabled = "--ja" in argv
+    argv[:] = [a for a in argv if a != "--ja"]
+
+
 def ja(name):
-    return JA.get(name, "")
+    return JA.get(name, "") if enabled else ""
+
+
+def tr(en, japanese):
+    """en, or japanese when --ja is given."""
+    return japanese if enabled else en
 
 
 def width(s):

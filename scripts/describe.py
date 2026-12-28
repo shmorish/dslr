@@ -1,13 +1,14 @@
 import sys
 
 from dslr.io import load_csv, numeric_columns
-from dslr.ja import ja, ljust, rjust, width
+from dslr.ja import ja, ljust, rjust, take_ja_flag, width
 from dslr.stats import STATS, describe, maximum
 
 
 def main():
+    take_ja_flag(sys.argv)
     if len(sys.argv) != 2:
-        sys.exit("usage: describe.py dataset.csv")
+        sys.exit("usage: describe.py dataset.csv [--ja]")
     header, rows = load_csv(sys.argv[1])
     table = describe(numeric_columns(header, rows, pandas_like=True))
     if not table:
@@ -18,7 +19,8 @@ def main():
     names = [ljust(s, 8) + ja(s) for s in stats]
     left = maximum([width(n) for n in names])
     print(" " * left + "".join(n.rjust(w) for n, w in widths.items()))
-    print(" " * left + "".join(rjust(ja(n), w) for n, w in widths.items()))
+    if ja("Index"):
+        print(" " * left + "".join(rjust(ja(n), w) for n, w in widths.items()))
     for i, name in enumerate(names):
         print(ljust(name, left) + "".join(cells[n][i].rjust(w) for n, w in widths.items()))
 

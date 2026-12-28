@@ -6,7 +6,7 @@ import pytest
 
 from conftest import TEST, TRAIN
 from dslr.io import HOUSES, load_houses
-from dslr.ja import ja
+from dslr.ja import JA
 from dslr.model import (ALGOS, FEATURES, check_model, gradient_descent, log_loss, predict, sigmoid,
                         train)
 
@@ -93,7 +93,16 @@ def test_cli_train_then_predict(run, tmp_path):
 def test_cli_train_algos(run, algo):
     r = run("scripts/logreg_train.py", TRAIN, algo)
     assert r.returncode == 0 and f"[{algo}]" in r.stdout
-    assert all(ja(h) in r.stdout for h in HOUSES) and r.stdout.count("loss 損失 0.6931 -> ") == 4
+    assert all(f"{h:<11} loss 0.6931 -> " in r.stdout for h in HOUSES)
+
+
+def test_cli_ja_flag_mixes_with_other_arguments(run, tmp_path):
+    r = run("scripts/logreg_train.py", "--ja", TRAIN, "minibatch")
+    assert r.returncode == 0 and "[minibatch]" in r.stdout
+    assert all(JA[h] in r.stdout for h in HOUSES) and r.stdout.count("loss 損失 0.6931 -> ") == 4
+    r = run("scripts/logreg_predict.py", TEST, "weights.json", "--ja")
+    assert "予測結果" in r.stdout
+    assert (tmp_path / "houses.csv").read_text().isascii()
 
 
 @pytest.mark.parametrize("script, args", [
