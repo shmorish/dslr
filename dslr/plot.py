@@ -13,8 +13,8 @@ COLORS = {
     "Slytherin": "green"
 }
 
-# 順に macOS、Linux、devcontainer（fonts-ipafont-gothic）、Windows のフォント
-JA_FONTS = ["Hiragino Sans", "Noto Sans CJK JP", "IPAGothic", "Yu Gothic"]
+# 順に macOS、Linux、devcontainer（fonts-ipafont-gothic）、Windows、Linux（ほかにないとき）のフォント
+JA_FONTS = ["Hiragino Sans", "Noto Sans CJK JP", "IPAGothic", "Yu Gothic", "Droid Sans Fallback"]
 JA_FONT = next((f for f in JA_FONTS if f in font_manager.get_font_names()), None)
 if JA_FONT:
     matplotlib.rcParams["font.family"] = ["DejaVu Sans", JA_FONT]
