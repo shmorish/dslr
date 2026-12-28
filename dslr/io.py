@@ -6,7 +6,7 @@ HOUSES = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"]
 
 
 def load_csv(path):
-    """Return (header, rows) or exit with a readable error."""
+    """(ヘッダー, 行のリスト) を返す。読めなければ理由を表示して終了する。"""
     try:
         with open(path, newline="") as f:
             rows = list(csv.reader(f))
@@ -25,7 +25,7 @@ def to_float(s):
 
 
 def is_missing(cell):
-    """Empty, nan and inf cells carry no usable value."""
+    """空欄・nan・inf は使える値がないので欠損とみなす。"""
     if cell == "":
         return True
     f = to_float(cell)
@@ -33,10 +33,10 @@ def is_missing(cell):
 
 
 def numeric_columns(header, rows, pandas_like=False):
-    """{name: [float|None]} for every column whose non-missing values all parse as numbers.
+    """欠損以外がすべて数値の列を {列名: [float|None]} で返す。
 
-    Features only by default. pandas_like also keeps Index and all-empty columns,
-    which pandas.read_csv(...).describe() reports too.
+    既定では特徴量だけを返す。pandas_like を指定すると、pandas.read_csv(...).describe() と
+    同じように Index と空欄だけの列も含める。
     """
     cols = {}
     for j, name in enumerate(header):
@@ -50,7 +50,7 @@ def numeric_columns(header, rows, pandas_like=False):
 
 
 def load_houses(path):
-    """(numeric columns, house per row) from a labelled dataset."""
+    """寮のラベルがあるデータから (数値の列, 各行の寮) を返す。"""
     header, rows = load_csv(path)
     if "Hogwarts House" not in header:
         sys.exit(f"error: {path} has no 'Hogwarts House' column")

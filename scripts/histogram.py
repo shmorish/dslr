@@ -6,7 +6,7 @@ from dslr.io import HOUSES, load_houses
 from dslr.ja import ja, take_ja_flag
 from dslr.plot import COLORS, bilingual, by_house, label, show_or_save
 
-# Answer: Arithmancy and Care of Magical Creatures — the four houses overlap almost exactly.
+# 答え: Arithmancy と Care of Magical Creatures。4寮の分布がほぼ重なる。
 HOMOGENEOUS = ["Arithmancy", "Care of Magical Creatures"]
 
 

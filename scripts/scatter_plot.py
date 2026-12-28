@@ -6,7 +6,7 @@ from dslr.io import HOUSES, load_houses, require_columns
 from dslr.ja import ja, take_ja_flag
 from dslr.plot import COLORS, bilingual, label, show_or_save
 
-# Answer: Astronomy and Defense Against the Dark Arts (correlation -1: DADA = -Astronomy / 100).
+# 答え: Astronomy と Defense Against the Dark Arts。相関は -1 で、後者 = -Astronomy / 100 の関係。
 X, Y = "Astronomy", "Defense Against the Dark Arts"
 
 

@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # bumps workflow actions; Dependabot also refreshes .github/workflows/actions.lock in the same PR
+  # ワークフローの action を更新する。同じ PR で .github/workflows/actions.lock も更新される
   - package-ecosystem: github-actions
     directory: /
     schedule:

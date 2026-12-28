@@ -1,7 +1,7 @@
 TRAIN := datasets/dataset_train.csv
 TEST  := datasets/dataset_test.csv
 RUN   := uv run python
-# options: JA=1, ALGO=batch|minibatch|sgd, I=<student Index>, DATA=test|train
+# オプション: JA=1、ALGO=batch|minibatch|sgd、I=<生徒の Index>、DATA=test|train
 ALGO  ?= batch
 I     ?= 0
 DATA  ?= test
@@ -32,7 +32,7 @@ pair: ## 学習に使う特徴量
 train: ## 学習して weights.json を作る（例: make train ALGO=sgd）
 	$(RUN) scripts/logreg_train.py $(TRAIN) $(ALGO) $(FLAGS)
 
-# only when missing, so predict and explain keep the weights of the last make train
+# ファイルがないときだけ学習する。predict と explain は直前の make train の重みをそのまま使う
 weights.json:
 	$(RUN) scripts/logreg_train.py $(TRAIN) $(ALGO) $(FLAGS)
 

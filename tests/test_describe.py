@@ -45,7 +45,7 @@ def test_cli_output_layout(run):
     r = run("scripts/describe.py", TRAIN)
     assert r.returncode == 0, r.stderr
     lines = r.stdout.splitlines()
-    # same columns as pandas.read_csv(TRAIN).describe(): Index plus the 13 courses
+    # pandas.read_csv(TRAIN).describe() と同じ列（Index と13科目）
     assert lines[0].split()[:2] == ["Index", "Arithmancy"] and lines[0].endswith("Flying")
     assert [l.split()[0] for l in lines[1:]] == [s for s, _ in STATS] + ["Missing"]
     assert lines[1].split()[1:3] == ["1600.000000", "1566.000000"]
@@ -55,7 +55,7 @@ def test_cli_output_layout(run):
 def test_cli_ja_adds_aligned_japanese(run, args):
     lines = run("scripts/describe.py", *args).stdout.splitlines()
     assert lines[1].split()[:2] == ["通し番号", "数占い"] and lines[1].endswith("飛行術")
-    assert len({width(l) for l in lines}) == 1  # aligned despite full-width characters
+    assert len({width(l) for l in lines}) == 1  # 全角文字があっても列がそろう
     assert lines[2].split()[1:4] == ["件数", "1600.000000", "1566.000000"]
 
 
@@ -70,7 +70,7 @@ def test_cli_is_ascii_without_ja(run, script, args):
 def test_cli_columns_never_run_together(run):
     lines = run("scripts/describe.py", TRAIN).stdout.splitlines()
     var = next(l for l in lines if l.startswith("Var"))
-    assert len(var.split()) == 1 + 14  # Arithmancy's 9-digit variance stays separated
+    assert len(var.split()) == 1 + 14  # 分散が9桁になる Arithmancy も隣の列とくっつかない
 
 
 def test_cli_unlabelled_test_set_reports_empty_house_column_like_pandas(run):
