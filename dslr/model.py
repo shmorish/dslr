@@ -1,3 +1,4 @@
+import json
 import sys
 
 import numpy as np
@@ -78,6 +79,18 @@ def check_model(model):
     except (KeyError, TypeError, IndexError):
         ok = False
     return None if ok else "weights file does not contain a trained model"
+
+
+def load_model(path):
+    """Model saved by logreg_train.py, or exit with a readable error."""
+    try:
+        with open(path) as f:
+            model = json.load(f)
+    except (OSError, ValueError) as e:
+        sys.exit(f"error: cannot load weights: {e}")
+    if error := check_model(model):
+        sys.exit(f"error: {error}")
+    return model
 
 
 def predict(model, cols):
