@@ -52,6 +52,8 @@ uv run python logreg/logreg_predict.py datasets/dataset_test.csv weights.json  #
   ```
 - 予測: 4つのモデルのスコアが最大の寮
 - 精度: 学習データ 98.2%（残りは寮の塊から外れたラベルノイズ）、test 99.0%
+  - test の値は、公開されている `dataset_truth.csv`（リポジトリには含まない）で `houses.csv` を採点したもの。正解データは採点だけに使い、学習には使っていない
+  - 学習データの5分割交差検証では平均 98.2%
 
 ## ボーナス
 

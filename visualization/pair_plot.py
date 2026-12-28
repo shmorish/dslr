@@ -35,7 +35,7 @@ def main():
             if j == 0:
                 ax.set_ylabel(yname[:12], fontsize=6, color="black" if yname in FEATURES else "gray")
     fig.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=COLORS[h], label=h) for h in HOUSES],
-               loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.975))
+               loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.96))
     fig.suptitle("Features for logistic regression: black labels (gray = dropped)")
     fig.tight_layout(rect=(0, 0, 1, 0.955))
     show_or_save(plt, sys.argv)
