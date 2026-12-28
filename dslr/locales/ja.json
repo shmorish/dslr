@@ -58,5 +58,12 @@
   "explain.sum": "合計 z",
   "explain.weights": "2. 重み × x（紫はその寮らしい、橙はその寮らしくない）",
   "explain.sigmoid": "3. sigmoid で z を確率に変換",
-  "explain.winner": "4. 確率が最大の寮を選ぶ"
+  "explain.winner": "4. 確率が最大の寮を選ぶ",
+  "usage.describe": "使い方: describe.py データ.csv [--ja]",
+  "usage.histogram": "使い方: histogram.py 学習データ.csv [出力.png] [--ja]",
+  "usage.scatter_plot": "使い方: scatter_plot.py 学習データ.csv [出力.png] [--ja]",
+  "usage.pair_plot": "使い方: pair_plot.py 学習データ.csv [出力.png] [--ja]",
+  "usage.logreg_train": "使い方: logreg_train.py 学習データ.csv [{algos}] [--ja]",
+  "usage.logreg_predict": "使い方: logreg_predict.py テストデータ.csv weights.json [--ja]",
+  "usage.explain_student": "使い方: explain_student.py データ.csv weights.json 通し番号 [出力.png] [--ja]"
 }

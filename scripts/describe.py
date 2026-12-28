@@ -8,7 +8,7 @@ from dslr.stats import STATS, describe, maximum
 def main():
     take_ja_flag(sys.argv)
     if len(sys.argv) != 2:
-        sys.exit("usage: describe.py dataset.csv [--ja]")
+        sys.exit(tr("usage.describe"))
     header, rows = load_csv(sys.argv[1])
     table = describe(numeric_columns(header, rows, pandas_like=True))
     if not table:

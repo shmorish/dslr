@@ -9,7 +9,7 @@ from dslr.stats import maximum
 
 def main():
     take_ja_flag(sys.argv)
-    usage = f"usage: logreg_train.py dataset_train.csv [{'|'.join(ALGOS)}] [--ja]"
+    usage = tr("usage.logreg_train", algos="|".join(ALGOS))
     if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] not in ALGOS):
         sys.exit(usage)
     algo = sys.argv[2] if len(sys.argv) == 3 else "batch"

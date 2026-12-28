@@ -29,7 +29,7 @@ def summary(tr, index, house, h, actual):
 def main():
     take_ja_flag(sys.argv)
     if len(sys.argv) not in (4, 5):
-        sys.exit("usage: explain_student.py dataset.csv weights.json index [out.png] [--ja]")
+        sys.exit(tr("usage.explain_student"))
     header, rows = load_csv(sys.argv[1])
     model = load_model(sys.argv[2])
     cols = numeric_columns(header, rows)

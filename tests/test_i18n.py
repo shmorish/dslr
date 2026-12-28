@@ -42,6 +42,12 @@ def test_plots(run, tmp_path, script):
     assert (tmp_path / "o.png").exists()
 
 
+@pytest.mark.parametrize("script", sorted((ROOT / "scripts").glob("*.py")), ids=lambda p: p.stem)
+def test_usage(run, script):
+    en, ja = run(script).stderr, run(script, "--ja").stderr
+    assert en.startswith(f"usage: {script.name} ") and ja.startswith(f"使い方: {script.name} ")
+
+
 def test_errors(run):
     assert "エラー: none.csv を読み込めません" in run("scripts/describe.py", "none.csv", "--ja").stderr
     assert "寮のラベルがありません" in run("scripts/histogram.py", TEST, "--ja").stderr
