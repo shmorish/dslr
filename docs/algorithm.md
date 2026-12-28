@@ -4,26 +4,7 @@
 
 ## 全体像
 
-```mermaid
-flowchart TD
-    subgraph explore[1. データを知る]
-        train[(dataset_train.csv<br/>1600人)] --> describe[describe.py<br/>件数・平均・ばらつき・欠損を見る]
-        train --> plots[histogram / scatter_plot / pair_plot<br/>寮を見分けられる科目を探す]
-        plots --> features[使う10科目を決める]
-    end
-    subgraph learn[2. 学習する logreg_train.py]
-        features --> prep[欠損を平均で補完し、標準化]
-        prep --> gd[寮ごとに勾配降下<br/>2値分類器を4つ作る]
-        gd --> weights[(weights.json<br/>重み・平均・標準偏差)]
-    end
-    subgraph infer[3. 予測する logreg_predict.py]
-        test[(dataset_test.csv<br/>400人)] --> prep2[学習時の平均・標準偏差で<br/>同じ前処理]
-        weights --> prep2
-        prep2 --> score[4つの分類器でスコアを計算]
-        score --> argmax[スコアが最大の寮を選ぶ]
-        argmax --> houses[(houses.csv)]
-    end
-```
+![生徒の寮を当てるまでの全体の流れ](images/overview.svg)
 
 ## 1. データを知る
 
@@ -82,15 +63,7 @@ J(θ) = −(1/m) Σ [ y log h + (1 − y) log(1 − h) ]    y はその寮なら
 
 自信を持って間違えるほど、損失は大きくなる。
 
-```mermaid
-flowchart LR
-    init[θ をすべて 0 にする] --> prob[全員の確率 h を計算]
-    prob --> grad["勾配を計算<br/>(1/m) Σ (h − y) x"]
-    grad --> update["θ を更新<br/>θ ← θ − α × 勾配"]
-    update --> check{1000回<br/>繰り返した?}
-    check -- いいえ --> prob
-    check -- はい --> done[学習終了]
-```
+![勾配降下の流れ](images/gradient-descent.svg)
 
 - 勾配は「θ を増やすと損失がどれだけ増えるか」を表すので、逆向きに動かせば損失が減る
 - `α` は学習率で、1回に動かす幅を決める（既定は 0.5）
