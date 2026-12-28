@@ -9,8 +9,16 @@ from dslr.stats import mean, std
 # pair_plot から選んだ特徴量。寮による差がない Arithmancy / Care of Magical Creatures と、
 # Astronomy と同じ情報を持つ Defense Against the Dark Arts を除いている。
 FEATURES = [
-    "Astronomy", "Herbology", "Divination", "Muggle Studies", "Ancient Runes",
-    "History of Magic", "Transfiguration", "Potions", "Charms", "Flying",
+    "Astronomy",
+    "Herbology",
+    "Divination",
+    "Muggle Studies",
+    "Ancient Runes",
+    "History of Magic",
+    "Transfiguration",
+    "Potions",
+    "Charms",
+    "Flying",
 ]
 
 

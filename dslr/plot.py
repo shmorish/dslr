@@ -1,6 +1,11 @@
 from pathlib import Path
 
-COLORS = {"Gryffindor": "red", "Hufflepuff": "gold", "Ravenclaw": "blue", "Slytherin": "green"}
+COLORS = {
+    "Gryffindor": "red",
+    "Hufflepuff": "gold",
+    "Ravenclaw": "blue",
+    "Slytherin": "green"
+}
 
 
 def by_house(values, houses, house):
