@@ -140,7 +140,7 @@ Astronomy は 696.10 点なので、標準化すると `(696.10 − 39.80) ÷ 52
 | Ravenclaw | −5.52 | 0.004 |
 | Slytherin | −6.96 | 0.001 |
 
-この計算は `uv run python scripts/explain_student.py datasets/dataset_test.csv weights.json 0` で図にできる（日本語の併記は `--ja`）。
+この計算は `uv run python scripts/explain_student.py datasets/dataset_test.csv weights.json 0` で図にできる。
 
 最大は Hufflepuff なので、`houses.csv` には `0,Hufflepuff` と書かれる。4つの分類器は別々に学習しているため、確率の合計は 1 とは限らない。
 
