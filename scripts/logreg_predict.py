@@ -1,10 +1,9 @@
 import csv
-import json
 import sys
 
 from dslr.io import load_csv, numeric_columns, require_columns
 from dslr.ja import take_ja_flag, tr
-from dslr.model import check_model, predict
+from dslr.model import load_model, predict
 
 
 def main():
@@ -12,13 +11,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit("usage: logreg_predict.py dataset_test.csv weights.json [--ja]")
     header, rows = load_csv(sys.argv[1])
-    try:
-        with open(sys.argv[2]) as f:
-            model = json.load(f)
-    except (OSError, ValueError) as e:
-        sys.exit(f"error: cannot load weights: {e}")
-    if error := check_model(model):
-        sys.exit(f"error: {error}")
+    model = load_model(sys.argv[2])
     cols = numeric_columns(header, rows)
     require_columns(cols, model["features"], sys.argv[1])
     index = header.index("Index") if "Index" in header else None

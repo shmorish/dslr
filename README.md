@@ -33,6 +33,7 @@ scripts/         実行するスクリプト
   describe.py                                    V.1 データ分析
   histogram.py / scatter_plot.py / pair_plot.py  V.2 可視化
   logreg_train.py / logreg_predict.py            V.3 ロジスティック回帰
+  explain_student.py                             生徒1人の判定過程の図（ボーナス）
 tests/           pytest
 docs/            アルゴリズムの説明
 ```
@@ -68,6 +69,7 @@ uv run python scripts/logreg_predict.py datasets/dataset_test.csv weights.json  
 
 - `scripts/describe.py`: Var / Range / IQR / Skew / Missing（欠損数）を追加
 - `scripts/logreg_train.py dataset_train.csv [batch|minibatch|sgd]`: バッチ GD（既定）、mini-batch GD（32件）、SGD（1件）を選択可。どれも test 99.0%
+- `scripts/explain_student.py dataset.csv weights.json 番号 [out.png]`: その Index の生徒の寮が決まるまで（標準化した成績 → 重みを掛けた寄与 → 合計 z → sigmoid → 最大の寮）を1枚の図にする。`dataset_train.csv` を渡すと実際の寮も表示する
 
 ## 設計メモ（評価で聞かれそうなこと）
 
