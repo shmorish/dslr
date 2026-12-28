@@ -3,7 +3,7 @@ import pytest
 from conftest import TEST, TRAIN
 from dslr.plot import by_house
 
-SCRIPTS = ["visualization/histogram.py", "visualization/scatter_plot.py", "visualization/pair_plot.py"]
+SCRIPTS = ["scripts/histogram.py", "scripts/scatter_plot.py", "scripts/pair_plot.py"]
 
 
 @pytest.mark.parametrize("script", SCRIPTS)
@@ -31,7 +31,7 @@ def test_usage(run, script):
 
 
 def test_scatter_rejects_missing_columns(run, write_csv):
-    r = run("visualization/scatter_plot.py", write_csv("Hogwarts House,Astronomy\nSlytherin,1\n"), "o.png")
+    r = run("scripts/scatter_plot.py", write_csv("Hogwarts House,Astronomy\nSlytherin,1\n"), "o.png")
     assert r.returncode != 0 and "Defense Against the Dark Arts" in r.stderr
     assert "Traceback" not in r.stderr
 

@@ -41,7 +41,7 @@ def test_single_value_gives_nan_instead_of_crashing():
 
 
 def test_cli_output_layout(run):
-    r = run("analysis/describe.py", TRAIN)
+    r = run("scripts/describe.py", TRAIN)
     assert r.returncode == 0, r.stderr
     lines = r.stdout.splitlines()
     # same columns as pandas.read_csv(TRAIN).describe(): Index plus the 13 courses
@@ -51,13 +51,13 @@ def test_cli_output_layout(run):
 
 
 def test_cli_columns_never_run_together(run):
-    lines = run("analysis/describe.py", TRAIN).stdout.splitlines()
+    lines = run("scripts/describe.py", TRAIN).stdout.splitlines()
     var = next(l for l in lines if l.startswith("Var"))
     assert len(var.split()) == 1 + 14  # Arithmancy's 9-digit variance stays separated
 
 
 def test_cli_unlabelled_test_set_reports_empty_house_column_like_pandas(run):
-    r = run("analysis/describe.py", TEST)
+    r = run("scripts/describe.py", TEST)
     assert r.returncode == 0
     header, count = r.stdout.splitlines()[:2]
     names = header.replace("Hogwarts House", "Hogwarts_House").split()
@@ -70,27 +70,27 @@ def test_cli_unlabelled_test_set_reports_empty_house_column_like_pandas(run):
     (("missing.csv",), "error"),
 ])
 def test_cli_errors(run, args, msg):
-    r = run("analysis/describe.py", *args)
+    r = run("scripts/describe.py", *args)
     assert r.returncode != 0 and msg in r.stderr
 
 
 def test_cli_no_numeric_features(run, write_csv):
-    r = run("analysis/describe.py", write_csv("Name,House\na,b\n"))
+    r = run("scripts/describe.py", write_csv("Name,House\na,b\n"))
     assert r.returncode != 0 and "no numerical features" in r.stderr
 
 
 def test_cli_undecodable_file(run, tmp_path):
     p = tmp_path / "bin.csv"
     p.write_bytes(b"\xff\xfe\x00binary")
-    r = run("analysis/describe.py", p)
+    r = run("scripts/describe.py", p)
     assert r.returncode != 0 and "cannot read" in r.stderr and "Traceback" not in r.stderr
 
 
 def test_cli_directory(run, tmp_path):
-    r = run("analysis/describe.py", tmp_path)
+    r = run("scripts/describe.py", tmp_path)
     assert r.returncode != 0 and "cannot read" in r.stderr
 
 
 def test_cli_empty_file(run, write_csv):
-    r = run("analysis/describe.py", write_csv(""))
+    r = run("scripts/describe.py", write_csv(""))
     assert r.returncode != 0 and "empty" in r.stderr
